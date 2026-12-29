@@ -5,28 +5,34 @@
     "description": "A plugin for legacy environments",
     "keywords": [
         "compat",
-        "vite",
-        "vite-plugin",
+        "javascript",
+        "js",
         "rolldown",
         "rolldown-plugin",
-        "unplugin",
         "ts",
         "typescript",
-        "js",
-        "javascript"
+        "unplugin",
+        "vite",
+        "vite-plugin"
     ],
     "homepage": "https://github.com/alpheusday/unplugin-compat",
     "bugs": "https://github.com/alpheusday/unplugin-compat/issues",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/alpheusday/unplugin-compat.git",
-        "directory": "package"
-    },
     "license": "MIT",
     "author": {
         "name": "Alpheus",
         "email": "contact@alphe.us"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/alpheusday/unplugin-compat.git",
+        "directory": "package"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/rolldown.js",
+    "module": "./dist/rolldown.mjs",
+    "types": "./dist/rolldown.d.ts",
     "exports": {
         "./rolldown": {
             "types": "./dist/rolldown.d.ts",
@@ -60,12 +66,6 @@
         },
         "./package.json": "./package.json"
     },
-    "main": "./dist/rolldown.js",
-    "module": "./dist/rolldown.mjs",
-    "types": "./dist/rolldown.d.ts",
-    "files": [
-        "dist"
-    ],
     "dependencies": {
         "@swc/core": "catalog:dep",
         "es-toolkit": "^1.40.0",

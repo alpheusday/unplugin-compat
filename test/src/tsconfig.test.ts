@@ -25,6 +25,7 @@ describe("mapCompilerOptions", (): void => {
             if (result.jsc?.parser) {
                 const parser: typeof result.jsc.parser = result.jsc.parser;
                 if ("syntax" in parser && parser.syntax === "typescript") {
+                    // oxlint-disable-next-line vitest/no-conditional-expect
                     expect(parser.tsx).toBe(true);
                 }
             }
@@ -45,6 +46,7 @@ describe("mapCompilerOptions", (): void => {
             if (result.jsc?.parser) {
                 const parser: typeof result.jsc.parser = result.jsc.parser;
                 if ("syntax" in parser && parser.syntax === "ecmascript") {
+                    // oxlint-disable-next-line vitest/no-conditional-expect
                     expect(parser.jsx).toBe(true);
                 }
             }
@@ -126,6 +128,7 @@ describe("mapCompilerOptions", (): void => {
             if (result.jsc?.parser) {
                 const parser: typeof result.jsc.parser = result.jsc.parser;
                 if ("syntax" in parser && parser.syntax === "typescript") {
+                    // oxlint-disable-next-line vitest/no-conditional-expect
                     expect(parser.decorators).toBe(true);
                 }
             }
@@ -227,9 +230,7 @@ describe("mapCompilerOptions", (): void => {
                 strict: true,
                 esModuleInterop: true,
                 paths: {
-                    "@/*": [
-                        "src/*",
-                    ],
+                    "@/*": ["src/*"],
                 },
                 baseUrl: ".",
             };

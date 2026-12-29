@@ -2,13 +2,8 @@
     "extends": "../../tsconfig.base.json",
     "compilerOptions": {
         "paths": {
-            "#/*": [
-                "./src/*"
-            ]
+            "#/*": ["./src/*"]
         }
     },
-    "include": [
-        "./src/**/*",
-        "./vite.config.ts"
-    ]
+    "include": ["./src/**/*", "./vite.config.ts"]
 }

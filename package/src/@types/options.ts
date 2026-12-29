@@ -36,13 +36,13 @@ type CompleteOptions = {
      *
      * By default, it is:
      *
-     * - rolldown - `false`
-     * - vite - `true`
+     * - Rolldown - `false`
+     * - Vite - `true`
      */
     minify: boolean | MinifyOptions;
     /**
-     * Resolve `compilerOptions` from tsconfig and
-     * map them to `transform` options automatically.
+     * Resolve `compilerOptions` from tsconfig and map them to `transform`
+     * options automatically.
      *
      * - `true` / `undefined` — resolve `./tsconfig.json` automatically.
      * - `false` - skip tsconfig resolution.

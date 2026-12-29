@@ -89,6 +89,9 @@ The project uses:
 - just (task runner)
 - ls-lint
 - typos-cli
+- oxfmt
+- oxlint
+- tsrs
 
 Always prefer `just` commands.
 
@@ -124,6 +127,12 @@ Test:
 
 ```sh
 just test
+```
+
+Check:
+
+```sh
+just check
 ```
 
 ## What NOT to Do

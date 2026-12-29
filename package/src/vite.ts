@@ -5,15 +5,10 @@ import type {
     MinifyOptions,
     Options,
     TransformOptions,
-    TsConfig,
 } from "#/@types/options";
 
 import { createUnplugin } from "unplugin";
 
-import {
-    OPTIONS_MINIFY_DEFAULT,
-    OPTIONS_TRANSFORM_DEFAULT,
-} from "#/consts/swc";
 import { configPlugin } from "#/plugins/config";
 import { minifyPlugin } from "#/plugins/minify";
 import { transformPlugin } from "#/plugins/transform";
@@ -64,5 +59,14 @@ const plugin = (options?: Options): Plugin | Plugin[] => {
 export type { Presets } from "#/presets";
 
 export { minifiedPresets, presets } from "#/presets";
-export type { MinifyOptions, Options, TransformOptions, TsConfig };
-export { OPTIONS_MINIFY_DEFAULT, OPTIONS_TRANSFORM_DEFAULT, plugin as compat };
+export type {
+    MinifyOptions,
+    Options,
+    TransformOptions,
+    TsConfig,
+} from "#/@types/options";
+export {
+    OPTIONS_MINIFY_DEFAULT,
+    OPTIONS_TRANSFORM_DEFAULT,
+} from "#/consts/swc";
+export { plugin as compat };
