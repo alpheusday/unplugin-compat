@@ -62,21 +62,17 @@ const mapCompilerOptions = ({
      * `compilerOptions.jsxImportSource` -> `jsc.transform.react.importSource`
      */
     if (compilerOptions.jsx) {
-        if (isTs) {
-            const parser: TsParserConfig = {
-                syntax: "typescript",
-                tsx: true,
-            };
+        const parser: TsParserConfig | EsParserConfig = isTs
+            ? {
+                  syntax: "typescript",
+                  tsx: true,
+              }
+            : {
+                  syntax: "ecmascript",
+                  jsx: true,
+              };
 
-            jsc.parser = jsc.parser ? toMerged(jsc.parser, parser) : parser;
-        } else {
-            const parser: EsParserConfig = {
-                syntax: "ecmascript",
-                jsx: true,
-            };
-
-            jsc.parser = jsc.parser ? toMerged(jsc.parser, parser) : parser;
-        }
+        jsc.parser = jsc.parser ? toMerged(jsc.parser, parser) : parser;
 
         const transform: JscConfig["transform"] = {
             react: {
@@ -92,30 +88,27 @@ const mapCompilerOptions = ({
     }
 
     /**
-     * `compilerOptions.experimentalDecorators` ->
-     *     `jsc.parser.decorators` + `jsc.keepClassNames` + `jsc.transform.legacyDecorator`
-     * `compilerOptions.emitDecoratorMetadata` -> `jsc.transform.decoratorMetadata`
+     * `compilerOptions.experimentalDecorators` -> `jsc.parser.decorators` +
+     * `jsc.keepClassNames` + `jsc.transform.legacyDecorator`
+     * `compilerOptions.emitDecoratorMetadata` ->
+     * `jsc.transform.decoratorMetadata`
      */
-    if (compilerOptions.experimentalDecorators) {
-        if (isTs) {
-            const parser: TsParserConfig = {
-                syntax: "typescript",
-                decorators: true,
-            };
+    if (compilerOptions.experimentalDecorators === true) {
+        const parser: TsParserConfig | EsParserConfig = isTs
+            ? {
+                  syntax: "typescript",
+                  decorators: true,
+              }
+            : {
+                  syntax: "ecmascript",
+                  decorators: true,
+              };
 
-            jsc.parser = jsc.parser ? toMerged(jsc.parser, parser) : parser;
-        } else {
-            const parser: EsParserConfig = {
-                syntax: "ecmascript",
-                decorators: true,
-            };
-
-            jsc.parser = jsc.parser ? toMerged(jsc.parser, parser) : parser;
-        }
+        jsc.parser = jsc.parser ? toMerged(jsc.parser, parser) : parser;
 
         /**
-         * Class name is required by type-graphql
-         * to generate correct GraphQL type.
+         * Class name is required by type-graphql to generate correct GraphQL
+         * type.
          */
         jsc.keepClassNames = true;
 
@@ -130,11 +123,12 @@ const mapCompilerOptions = ({
     }
 
     /**
-     * `compilerOptions.useDefineForClassFields` -> `jsc.transform.useDefineForClassFields`
+     * `compilerOptions.useDefineForClassFields` ->
+     * `jsc.transform.useDefineForClassFields`
      *
-     * Use `!= null` check to allow `false` to pass through.
+     * Use `!== void 0` check to allow `false` to pass through.
      */
-    if (compilerOptions.useDefineForClassFields != null) {
+    if (compilerOptions.useDefineForClassFields !== void 0) {
         const transform: JscConfig["transform"] = {
             useDefineForClassFields: compilerOptions.useDefineForClassFields,
         };
@@ -149,5 +143,6 @@ const mapCompilerOptions = ({
     };
 };
 
-export type { CompilerOptions, TsConfig };
+export type { CompilerOptions };
+export type { TsConfig } from "#/@types/options";
 export { mapCompilerOptions, resolveCompilerOptions };

@@ -44,9 +44,7 @@ const transformPlugin = ({
         order: "post",
         filter: {
             id: {
-                include: [
-                    FILTER_JS,
-                ],
+                include: [FILTER_JS],
             },
         },
         handler: async (code: string, id: string): Promise<TransformResult> => {
@@ -67,8 +65,8 @@ const transformPlugin = ({
             );
 
             /**
-             * SWC does not allow `env` and `jsc.target` together,
-             * when `env` is provided, clear `jsc.target` to avoid the conflict.
+             * SWC does not allow `env` and `jsc.target` together, when `env` is
+             * provided, clear `jsc.target` to avoid the conflict.
              */
             if (merged.env) {
                 if (merged.jsc) {

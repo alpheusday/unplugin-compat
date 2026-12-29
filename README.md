@@ -39,22 +39,18 @@ import { compat } from "unplugin-compat/rolldown";
 
 export default defineConfig({
     input: "./src/index.ts",
-    plugins: [
-        compat(),
-    ],
+    plugins: [compat()],
 });
 ```
 
 Or add the plugin into the Vite config:
 
 ```ts
-import { defineConfig } from "vite";
 import { compat } from "unplugin-compat/vite";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-    plugins: [
-        compat(),
-    ],
+    plugins: [compat()],
 });
 ```
 
@@ -66,22 +62,18 @@ import { compat, presets } from "unplugin-compat/rolldown";
 
 export default defineConfig({
     input: "./src/index.ts",
-    plugins: [
-        compat(presets.ES5),
-    ],
+    plugins: [compat(presets.ES5)],
 });
 ```
 
 Or with `minifiedPresets` in Vite:
 
 ```ts
-import { defineConfig } from "vite";
 import { compat, minifiedPresets } from "unplugin-compat/vite";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-    plugins: [
-        compat(minifiedPresets.ES3),
-    ],
+    plugins: [compat(minifiedPresets.ES3)],
 });
 ```
 

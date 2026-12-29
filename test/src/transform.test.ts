@@ -85,7 +85,7 @@ describe("transformPlugin", (): void => {
             });
 
             it("downlevels template literals to string concatenation", async (): Promise<void> => {
-                // biome-ignore lint/suspicious/noTemplateCurlyInString: test input contains JS template literal interpolation
+                // oxlint-disable-next-line no-template-curly-in-string -- test input contains JS template literal interpolation
                 const input: string = "const greet = `Hello ${name}!`;";
                 const result: {
                     code: string;

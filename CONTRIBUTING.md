@@ -10,13 +10,16 @@ This is a guideline for contributing to Unplugin Compat.
 
 Please install the following dependencies:
 
-| Dependencies                                   | Description                            |
-| ---------------------------------------------- | -------------------------------------- |
-| [Node.js](https://nodejs.org/en)               | JavaScript runtime                     |
-| [pnpm](https://pnpm.io/)                       | Package manager for Node.js            |
-| [just](https://just.systems)                   | Command runner                         |
-| [ls-lint](https://ls-lint.org/)                | Linting tool for directories and files |
-| [typos-cli](https://github.com/crate-ci/typos) | Spell checker                          |
+| Dependencies                                             | Description                            |
+| -------------------------------------------------------- | -------------------------------------- |
+| [Node.js](https://nodejs.org/en)                         | JavaScript runtime                     |
+| [pnpm](https://pnpm.io/)                                 | Package manager for Node.js            |
+| [just](https://just.systems)                             | Command runner                         |
+| [ls-lint](https://ls-lint.org/)                          | Linting tool for directories and files |
+| [typos-cli](https://github.com/crate-ci/typos)           | Spell checker                          |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html)  | Code formatter                         |
+| [oxlint](https://oxc.rs/docs/guide/usage/linter.html)    | Code linter                            |
+| [tsrs](https://oxc.rs/docs/guide/usage/typechecker.html) | Type checker                           |
 
 ## Commands
 
@@ -64,7 +67,7 @@ just test
 
 ### Checking
 
-This command will do linting, formatting and testing.
+This command runs format, build, ls-lint, typos, lint, and test.
 
 ```sh
 just check
